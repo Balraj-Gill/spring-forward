@@ -1632,44 +1632,79 @@ Residual deviance: 1227.2  on 870  degrees of freedom</pre><ul class="test-list"
   "qa": [
     {
       "q": "Why didn’t you fix the extra variation?",
-      "a": "This project is limited to the ordinary Poisson regression from Chapter 4. That model has no correction for extra variation. So I report the poor fit, call the result exploratory, and give no corrected interval.",
-      "slide": 13
+      "slide": 13,
+      "points": [
+        "Project is limited to ordinary Poisson (Chapter 4)",
+        "That model has no correction for extra variation",
+        "So: report the poor fit · call it exploratory · no corrected interval"
+      ]
     },
     {
       "q": "Is the result still significant once you allow for the poor fit?",
-      "a": "I can’t say from this analysis. The intervals may be too narrow, and I did not estimate by how much. The estimate stayed positive in every refit, from 3.1 to 4.6 percent, but every refit has the same fit problem.",
-      "slide": 15
+      "slide": 15,
+      "points": [
+        "Can’t say from this analysis",
+        "Intervals may be too narrow · didn’t estimate by how much",
+        "Estimate positive in every refit: 3.1% to 4.6%",
+        "But every refit has the same fit problem"
+      ]
     },
     {
       "q": "How do you read the goodness-of-fit numbers?",
-      "a": "If the model fit, the residual deviance would be close to its degrees of freedom. That is 870, from 896 days minus 26 coefficients. The deviance is 1,227, with p below 0.0001, so the fit is rejected. The Pearson statistic, 1,224, says the same. The dispersion is Pearson divided by 870, which is 1.41. A Poisson model expects about 1.",
-      "slide": 13
+      "slide": 13,
+      "points": [
+        "Good fit → deviance close to its df",
+        "df = 870 (896 days − 26 coefficients)",
+        "Deviance 1,227 · p < 0.0001 → fit rejected",
+        "Pearson 1,224 says the same",
+        "Dispersion = Pearson ÷ 870 = 1.41 · Poisson expects about 1"
+      ]
     },
     {
       "q": "Does this show the clock change causes crashes?",
-      "a": "No. The data are observational. Switch week is compared with nearby weeks in the same spring, and things I did not measure, like weather, spring break and traffic, could also differ in that week.",
-      "slide": 18
+      "slide": 18,
+      "points": [
+        "No · the data are observational",
+        "Switch week vs nearby weeks in the same spring",
+        "Not measured: weather, spring break, traffic"
+      ]
     },
     {
       "q": "Could St. Patrick’s Day explain the result?",
-      "a": "March 17 falls in switch week in 10 of the 16 springs, so the model has its own term for it: about 5.6 percent higher, with p = 0.050. The 3.9 percent is after that adjustment. With one term, I can’t be sure the two are fully separated.",
       "slide": 9,
-      "where": "The other predictors are in the notes for slide 9, and on the backup slide (separate PDF)."
+      "where": "The other predictors are in the notes for slide 9, and on the backup slide (separate PDF).",
+      "points": [
+        "March 17 is in switch week in 10 of 16 springs",
+        "Has its own term: about +5.6% · p = 0.050",
+        "The 3.9% is after that adjustment",
+        "One term → can’t be sure the two are fully separated"
+      ]
     },
     {
       "q": "Why did you leave out 2020, and does it matter?",
-      "a": "The COVID shutdowns began in March 2020, inside that spring’s window. With 2020 included the estimate is 4.2 percent, so the conclusion is the same.",
-      "slide": 15
+      "slide": 15,
+      "points": [
+        "COVID shutdowns began March 2020 · inside that spring’s window",
+        "With 2020 included: 4.2% → same conclusion"
+      ]
     },
     {
       "q": "Why U.S. data, and what would this be in B.C.?",
-      "a": "Canada’s national collision data does not record the exact crash date, so the switch week can’t be picked out. I give no B.C. number, because the study has no B.C. data and it counts crashes, not deaths.",
-      "slide": 18
+      "slide": 18,
+      "points": [
+        "Canada’s national data has no exact crash date → can’t pick out switch week",
+        "No B.C. number: no B.C. data · counts crashes, not deaths"
+      ]
     },
     {
       "q": "Is the morning effect real?",
-      "a": "It is a follow-up I chose after seeing the main result. The morning estimate is larger, 7.5 percent against 2.6 percent. But the test for the difference gives p = 0.07, or 0.17 after allowing for the missing 2 a.m. hour on switch Sunday. So I can’t say it is larger.",
-      "slide": 16
+      "slide": 16,
+      "points": [
+        "Follow-up, chosen after seeing the main result",
+        "Morning 7.5% vs rest of day 2.6%",
+        "Difference: p = 0.07 · 0.17 allowing for the missing 2 a.m. hour",
+        "So can’t say it is larger"
+      ]
     }
   ]
 }
@@ -1729,6 +1764,7 @@ Residual deviance: 1227.2  on 870  degrees of freedom</pre><ul class="test-list"
   .qa{padding:.85em 0 .95em;border-top:1px solid #c3cdc2}
   .qa h3{margin:0 0 .3em;font-size:clamp(17px,2.7vw,20.5px);line-height:1.25;font-weight:700}
   .qa p{margin:0;font-size:clamp(15.5px,2.35vw,18px);line-height:1.42}
+  .qa ul{margin:0;padding-left:1.05em;font-size:clamp(17px,2.75vw,20.5px);font-weight:550;line-height:1.3}.qa li{margin:.22em 0}
   .qa .qa-go{margin-top:.6em;font-size:14.5px}.qa .qa-where{margin-top:.45em;font-size:14.5px;color:#5a726e}
   footer{position:fixed;left:0;right:0;bottom:0}
   button{font:inherit;background:#e9eee1;border:0;border-radius:4px;color:#203e3c;cursor:pointer;padding:.25em .8em}button:disabled{opacity:.4}
@@ -1922,8 +1958,12 @@ function renderLikelyQuestions(doc) {
     block.className = 'qa';
     const question = doc.createElement('h3');
     setText(question, item.q);
-    const answer = doc.createElement('p');
-    setText(answer, item.a);
+    const answer = doc.createElement('ul');
+    for (const point of item.points) {
+      const line = doc.createElement('li');
+      setText(line, point);
+      answer.append(line);
+    }
     block.append(question, answer);
     if (item.where) {
       const where = doc.createElement('p');
