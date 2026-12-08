@@ -877,6 +877,10 @@ svg.tips .hot{stroke:var(--text);stroke-width:2.2;opacity:1}
   .unit-sum strong{font-size:11cqw}.unit-sum b{font-size:6cqw}.unit-sum span{font-size:3.5cqw}
 }
 @media print{.chart-tip{display:none!important}}
+
+/* === A copy of the deck shown inside the presenter notes === */
+html.preview{pointer-events:none}html.preview .hud,html.preview #notice{display:none!important}
+html.preview *,html.preview *::before,html.preview *::after{animation:none!important;transition:none!important}
 </style>
 </head>
 <body data-dark="true">
@@ -1685,9 +1689,13 @@ Residual deviance: 1227.2  on 870  degrees of freedom</pre><ul class="test-list"
 <template id="presenter-content">
   <header><span id="p-number"></span><span id="p-time"></span></header>
   <main>
+    <div id="p-preview">
+      <figure><figcaption>Now</figcaption><iframe id="p-now" name="slide-preview" tabindex="-1" title="Current slide"></iframe></figure>
+      <figure><figcaption>Next</figcaption><iframe id="p-upcoming" name="slide-preview" tabindex="-1" title="Next slide or reveal"></iframe></figure>
+    </div>
     <h1 id="p-title"></h1>
     <section id="p-script" aria-labelledby="p-script-heading">
-      <h2 id="p-script-heading">Script</h2><div id="p-text"></div>
+      <h2 id="p-script-heading">Cues</h2><div id="p-text"></div>
     </section>
     <section id="p-facts" aria-labelledby="p-facts-heading">
       <h2 id="p-facts-heading">Not in the script · for questions</h2><ul id="p-points"></ul>
@@ -1702,21 +1710,22 @@ Residual deviance: 1227.2  on 870  degrees of freedom</pre><ul class="test-list"
   <style>
   *{box-sizing:border-box}body{margin:0;background:#f7f4eb;color:#1c373a;font:17px/1.5 system-ui,sans-serif}
   header,footer{display:flex;justify-content:space-between;align-items:center;gap:1em;padding:12px clamp(18px,5vw,46px);background:#17353a;color:#f6f2e7}
-  header{font-weight:650;letter-spacing:.04em}main{max-width:860px;margin:auto;padding:18px clamp(18px,5vw,46px) 96px}
-  h1{font:normal clamp(25px,4.4vw,38px)/1.1 Georgia,serif;margin:.3em 0 .7em;letter-spacing:-.02em}
+  header{font-weight:650;letter-spacing:.04em}main{max-width:860px;margin:auto;padding:16px clamp(18px,5vw,46px) 96px}
+  h1{font:normal clamp(24px,4.2vw,36px)/1.1 Georgia,serif;margin:.55em 0 .6em;letter-spacing:-.02em}
   #p-time{font-size:14px;font-weight:500;font-variant-numeric:tabular-nums}
-  main h2{font-size:12.5px;line-height:1.25;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:#5a726e;margin:0 0 .8em}
+  main h2,#p-preview figcaption{font-size:12.5px;line-height:1.25;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:#5a726e;margin:0 0 .8em}
   section[hidden]{display:none}
-  /* One sentence per line. A sentence that wraps is indented, so every line start is a new sentence. */
-  #p-text{display:grid;gap:clamp(20px,3.6vw,30px)}
-  .script-passage{display:grid;gap:clamp(8px,1.5vw,13px);scroll-margin-block:.5em 4.5rem}
-  .script-line{margin:0;padding-left:1.15em;text-indent:-1.15em;font-size:clamp(19px,3.1vw,25px);line-height:1.32;text-wrap:pretty}
-  .script-action{margin:0;font-size:clamp(14px,2.1vw,16px);line-height:1}
-  .cue-action{display:inline-block;padding:.34em .7em;border:1px solid #bd9572;border-radius:.3em;background:#fff0d9;color:#723711;font-weight:750;letter-spacing:.06em;text-transform:uppercase}
+  /* Small live copies of the slide on screen and of what the next click shows. */
+  #p-preview{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  #p-preview figure{margin:0}#p-preview figcaption{margin:0 0 .4em}
+  #p-preview iframe{display:block;width:100%;aspect-ratio:16/9;border:1px solid #9fb0a6;border-radius:4px;background:#17353a;pointer-events:none}
+  #p-text{display:grid;gap:clamp(11px,2vw,16px)}
+  .cue-line{margin:0;padding:.08em 0 .08em .7em;border-left:3px solid #337a6d;font-size:clamp(20px,3.3vw,27px);font-weight:600;line-height:1.26;scroll-margin-block:.5em 4.5rem}
+  .cue-action{display:inline-block;margin-right:.45em;padding:.2em .55em;border:1px solid #bd9572;border-radius:.3em;background:#fff0d9;color:#723711;font-size:.62em;font-weight:750;letter-spacing:.06em;text-transform:uppercase;vertical-align:.18em}
   .cue-action.shown{border-color:#b7c5b8;background:transparent;color:#6c8377}
-  #p-facts{margin-top:clamp(26px,4.4vw,38px);padding:16px 20px 12px;border-radius:6px;background:#ebe7d8}
+  #p-facts{margin-top:clamp(24px,4vw,34px);padding:16px 20px 12px;border-radius:6px;background:#ebe7d8}
   #p-points{margin:0;padding-left:1.1em;font-size:clamp(15.5px,2.3vw,17.5px);line-height:1.42}#p-points li{margin:0 0 .55em}
-  #p-qa{margin-top:clamp(26px,4.4vw,38px)}
+  #p-qa{margin-top:clamp(24px,4vw,34px)}
   .qa{padding:.85em 0 .95em;border-top:1px solid #c3cdc2}
   .qa h3{margin:0 0 .3em;font-size:clamp(17px,2.7vw,20.5px);line-height:1.25;font-weight:700}
   .qa p{margin:0;font-size:clamp(15.5px,2.35vw,18px);line-height:1.42}
@@ -1742,6 +1751,8 @@ Residual deviance: 1227.2  on 870  degrees of freedom</pre><ul class="test-list"
 <script>
 /* === The presentation and reversible, clicker-controlled builds === */
 'use strict';
+const previewMode = window.name === 'slide-preview';
+if (previewMode) document.documentElement.classList.add('preview');
 const slides = Array.from(document.querySelectorAll('#deck > .slide'));
 const talk = slides.map(slide => JSON.parse(slide.querySelector('.slide-notes').textContent));
 const steps = slides.map(slide => Math.max(0, slide.querySelector('[data-reveal-button]') ? 1 : 0,
@@ -1823,7 +1834,7 @@ function goTo(index, step = 0) {
   });
   /* A slide with data-auto-step="seconds" shows its first reveal by itself. A click before then still works. */
   const wait = Number(slide.dataset.autoStep);
-  if (changingSlide && build === 0 && steps[current] > 0 && wait > 0) {
+  if (!previewMode && changingSlide && build === 0 && steps[current] > 0 && wait > 0) {
     autoTimer = setTimeout(() => { if (slides[current] === slide && build === 0) goTo(current, 1); }, wait * 1000);
   }
   const turn = slide.querySelector('[data-reveal-button]');
@@ -1860,45 +1871,47 @@ function prev() {
 }
 
 /* === Private presenter window and slide index === */
-/* The script is shown one sentence per line. The words come from the slide's notes unchanged. */
-function sentences(text) {
-  const lines = [];
-  for (const part of text.trim().split(/(?<=[.?!][”’"')]?)\s+(?=[“‘"'(]?[A-Z0-9])/)) {
-    const last = lines.length - 1;
-    if (last >= 0 && /\b(St|Dr|Mr|Ms|No|vs)\.$/.test(lines[last])) lines[last] += ' ' + part;
-    else if (part) lines.push(part);
-  }
-  return lines;
-}
+/* The notes show the short cues only. The full script stays in each slide's notes data. */
 function renderPresenterScript(doc, note) {
-  const script = doc.getElementById('p-text');
-  script.replaceChildren();
+  const list = doc.getElementById('p-text');
+  list.replaceChildren();
   const wait = Number(slides[current].dataset.autoStep);
   let clickStep = 0;
-  for (const { cue, speech } of scriptPassages(note)) {
-    const passage = doc.createElement('div');
-    passage.className = 'script-passage';
-    const action = cue.match(/^\[(click|pause)\]/);
+  for (const cue of note.cues) {
+    const row = doc.createElement('p');
+    row.className = 'cue-line';
+    const action = cue.text.match(/^\[(click|pause)\]\s*/);
     if (action) {
-      const row = doc.createElement('p');
-      row.className = 'script-action';
       const badge = doc.createElement('span');
       badge.className = 'cue-action';
       if (action[1] === 'click') {
         badge.dataset.cueStep = String(++clickStep);
-        badge.dataset.label = clickStep === 1 && wait > 0 ? 'Shows by itself after ' + wait + ' s' : 'Click';
+        badge.dataset.label = clickStep === 1 && wait > 0 ? 'By itself · ' + wait + ' s' : 'Click';
       }
       setText(badge, action[1] === 'click' ? badge.dataset.label : 'Pause');
       row.append(badge);
-      passage.append(row);
     }
-    for (const sentence of sentences(speech)) {
-      const p = doc.createElement('p');
-      p.className = 'script-line';
-      setText(p, sentence);
-      passage.append(p);
-    }
-    script.append(passage);
+    row.append(action ? cue.text.slice(action[0].length) : cue.text);
+    list.append(row);
+  }
+}
+/* Each preview is this same page in a small frame. It follows the messages sent here. */
+function postPreview() {
+  if (!presenter || presenter.closed) return;
+  const doc = presenter.document;
+  const now = doc.getElementById('p-now');
+  const upcoming = doc.getElementById('p-upcoming');
+  if (!now || !upcoming) return;
+  const atEnd = current === slides.length - 1 && build === steps[current];
+  const target = build < steps[current] ? [current, build + 1] : [current + 1, 0];
+  now.contentWindow?.postMessage({ previewSlide: current, build }, '*');
+  upcoming.style.visibility = atEnd ? 'hidden' : 'visible';
+  if (!atEnd) upcoming.contentWindow?.postMessage({ previewSlide: target[0], build: target[1] }, '*');
+}
+function startPreviews(doc) {
+  for (const frame of doc.querySelectorAll('#p-preview iframe')) {
+    frame.addEventListener('load', postPreview);
+    frame.src = location.href.split('#')[0];
   }
 }
 function renderLikelyQuestions(doc) {
@@ -1949,7 +1962,7 @@ function refreshPresenter() {
     setText(doc.getElementById('p-time'), note.seconds ? 'Planned ' + timeCode(from) + '–' + timeCode(from + note.seconds) : 'Discussion');
     setText(doc.getElementById('p-title'), note.title);
     renderPresenterScript(doc, note);
-    doc.getElementById('p-script').hidden = !note.script;
+    doc.getElementById('p-script').hidden = note.cues.length === 0;
     const points = doc.getElementById('p-points');
     points.replaceChildren();
     for (const point of note.notes) {
@@ -1968,14 +1981,15 @@ function refreshPresenter() {
     const changed = badge.classList.contains('shown') !== shown;
     setText(badge, shown ? 'Shown' : badge.dataset.label);
     badge.classList.toggle('shown', shown);
-    if (changed && !changingSlide) badge.closest('.script-passage').scrollIntoView({ block: 'nearest' });
+    if (changed && !changingSlide) badge.closest('.cue-line').scrollIntoView({ block: 'nearest' });
   }
   doc.getElementById('p-prev').disabled = before.disabled;
   doc.getElementById('p-next').disabled = forward.disabled;
+  postPreview();
 }
 function openPresenter() {
   if (presenter && !presenter.closed) { presenter.focus(); return; }
-  presenter = window.open('', '_blank', 'popup,width=720,height=860');
+  presenter = window.open('', '_blank', 'popup,width=760,height=900');
   if (!presenter) { notify('Allow pop-ups to open the private presenter notes.'); return; }
   const doc = presenter.document;
   doc.documentElement.lang = 'en-CA';
@@ -1986,6 +2000,7 @@ function openPresenter() {
   doc.getElementById('p-prev').addEventListener('click', prev);
   doc.getElementById('p-next').addEventListener('click', next);
   doc.getElementById('p-questions').addEventListener('click', showQuestions);
+  startPreviews(doc);
   doc.addEventListener('keydown', e => {
     if (e.key === 'Escape') { presenter.close(); return; }
     navigateByKey(e);
@@ -2078,6 +2093,10 @@ function hashIndex() {
 }
 window.addEventListener('hashchange', () => goTo(hashIndex()));
 goTo(hashIndex());
+if (previewMode) window.addEventListener('message', event => {
+  const data = event.data;
+  if (data && Number.isInteger(data.previewSlide)) goTo(data.previewSlide, data.build);
+});
 if (current === 0) logNotes();
 
 
